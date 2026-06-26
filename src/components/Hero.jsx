@@ -1,111 +1,72 @@
 import { useState, useEffect } from 'react'
-import logoSignature from '../assets/logo-signature.png'
-import './Hero.css'
 
-const Hero = () => {
-  const [scrolled, setScrolled] = useState(false)
+export default function Hero() {
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const t = setTimeout(() => setMounted(true), 100)
+    return () => clearTimeout(t)
   }, [])
 
-  // Generate floating particles
-  const particles = Array.from({ length: 6 }, (_, i) => ({
-    id: i,
-    left: `${15 + i * 15}%`,
-    top: `${20 + (i % 3) * 25}%`,
-    delay: `${i * 2}s`,
-    duration: `${12 + i * 2}s`,
-  }))
-
   return (
-    <section className="hero" id="hero">
-      <div className="hero-bg" />
-      <div className="hero-grid" />
-      
-      {/* Floating particles */}
+    <section id="hero" className="hero">
+      {/* Background particles */}
       <div className="hero-particles">
-        {particles.map((p) => (
-          <div
-            key={p.id}
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span
+            key={i}
             className="hero-particle"
             style={{
-              left: p.left,
-              top: p.top,
-              animationDelay: p.delay,
-              animationDuration: p.duration,
+              left: `${(i * 5.3 + 8) % 100}%`,
+              top: `${(i * 7.7 + 5) % 100}%`,
+              animationDelay: `${i * 0.8}s`,
+              animationDuration: `${12 + (i % 5) * 3}s`,
+              width: `${2 + (i % 3)}px`,
+              height: `${2 + (i % 3)}px`,
             }}
           />
         ))}
       </div>
 
-      <div className="hero-signature-watermark">
-        <img src={logoSignature} alt="TMY" />
-      </div>
-
-      {/* Nav */}
-      <nav className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
-        <div className="container nav-inner">
-          <a href="#hero" className="nav-logo">
-            <span className="nav-logo-text name-gradient">Tmyistomoyo</span>
-          </a>
-          <a href="https://space.bilibili.com/30245671" target="_blank" rel="noopener noreferrer" className="nav-bili" title="Bilibili">
-            <img src="/bilibili-icon.svg" alt="Bilibili" width="20" height="20" />
-          </a>
-          <a href="#contact" className="nav-cta">
-            Contact
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2.5 6h7M6 3l3 3-3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </nav>
-
-      {/* Hero Content */}
-      <div className="container hero-content">
-        <div className="hero-eyebrow">
+      <div className="wrap hero-content">
+        <span
+          className={`hero-eyebrow ${mounted ? 'is-in' : ''}`}
+          style={{ transitionDelay: '100ms' }}
+        >
           <span className="hero-eyebrow-dot" />
-          <span>Automation Engineer · Suzhou, CN</span>
-        </div>
+          个人作品集 · 2026
+        </span>
 
-        <h1 className="hero-brand">
-          <span className="hero-brand-main">
-            <span className="hero-brand-text">
-              Tmyistomoyo
-              <span className="hero-brand-jp">トモヨ</span>
-            </span>
-          </span>
-          <span className="hero-brand-sub">Simulation × AI Agent</span>
+        <h1 className={`hero-title ${mounted ? 'is-in' : ''}`} style={{ transitionDelay: '200ms' }}>
+          以文化为根<br />
+          用<span className="text-accent">策划与行动</span><br />
+          重新定义旅游体验
         </h1>
 
-        <p className="hero-sub">
-          自动化工程师，擅长 MATLAB/Simulink 建模仿真与 Multisim 电路设计。
-          从控制系统到 AI Agent，用工程思维构建智能解决方案。
+        <p className={`hero-sub ${mounted ? 'is-in' : ''}`} style={{ transitionDelay: '400ms' }}>
+          R.rocky · 南京晓庄学院旅游管理专业<br />
+          擅长活动策划、团队管理与创意设计<br />
+          热衷于探索文旅融合的无限可能
         </p>
 
-        <div className="hero-actions">
-          <a href="#projects" className="hero-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
+        <div className={`hero-actions ${mounted ? 'is-in' : ''}`} style={{ transitionDelay: '550ms' }}>
+          <button className="btn btn-primary" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>
             查看作品
-          </a>
-          <a href="https://space.bilibili.com/30245671" target="_blank" rel="noopener noreferrer" className="hero-btn-bili">
-            <img src="/bilibili-icon.svg" alt="Bilibili" width="18" height="18" />
-            观看视频
-          </a>
-          <a href="#about" className="hero-btn-ghost">关于我 →</a>
-        </div>
-
-        <div className="hero-scroll">
-          <div className="hero-scroll-line" />
-          <span>SCROLL</span>
+          </button>
+          <button className="btn btn-ghost" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+            联系我
+          </button>
         </div>
       </div>
+
+      <button
+        className="hero-scroll"
+        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+        aria-label="向下滚动"
+      >
+        <span className="hero-scroll-text">向下探索</span>
+        <span className="hero-scroll-line" />
+      </button>
     </section>
   )
 }
-
-export default Hero

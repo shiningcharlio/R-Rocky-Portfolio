@@ -1,0 +1,88 @@
+/* ═══ Advantages v4 ═══ */
+.advantages {
+  background: var(--bg);
+}
+
+.advantages-head {
+  margin-bottom: var(--space-6);
+}
+
+.advantages-head h2 {
+  margin-top: var(--space-2);
+}
+
+.edge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.edge-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--space-5);
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.edge-card::before {
+  content: attr(data-num);
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--text-1);
+  opacity: 0.03;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.edge-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(107, 143, 168, 0.15);
+}
+
+.edge-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.05em;
+}
+
+.edge-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.edge-card p {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--text-3);
+}
+
+@media (max-width: 1024px) {
+  .edge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .edge-grid {
+    grid-template-columns: 1fr;
+  }
+  .edge-card {
+    padding: var(--space-4);
+  }
+  .edge-card::before {
+    font-size: 3.5rem;
+  }
+}

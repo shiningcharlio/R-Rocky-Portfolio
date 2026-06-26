@@ -1,101 +1,127 @@
-import { useState, useEffect } from 'react'
-import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Honors from './components/Honors'
-import Thesis from './components/Thesis'
-import Strengths from './components/Strengths'
-import Contact from './components/Contact'
-import './App.css'
+import { useState, useEffect, useRef } from 'react'
+import Navbar from './components/Navbar.jsx'
+import Hero from './components/Hero.jsx'
+import About from './components/About.jsx'
+import Projects from './components/Projects.jsx'
+import Advantages from './components/Advantages.jsx'
+import Contact from './components/Contact.jsx'
+import '../src/styles/global.css'
+import '../src/styles/navbar.css'
+import '../src/styles/hero.css'
+import '../src/styles/about.css'
+import '../src/styles/projects.css'
+import '../src/styles/advantages.css'
+import '../src/styles/contact.css'
 
-function App() {
-  const [active, setActive] = useState('about')
+export default function App() {
+  const [theme, setTheme] = useState('light')
+  const cursorRef = useRef(null)
 
-  // 自动检测屏幕尺寸，默认移动端视图
-  const getInitialMobile = () => {
-    if (typeof window === 'undefined') return false
-    const saved = localStorage.getItem('mobile-view')
-    if (saved !== null) return saved === 'true'
-    return window.innerWidth <= 768
-  }
-  const [isMobile, setIsMobile] = useState(getInitialMobile)
-
+  // Theme init — default light, no auto-detect
   useEffect(() => {
-    document.documentElement.classList.toggle('mobile-view', isMobile)
-    localStorage.setItem('mobile-view', String(isMobile))
-  }, [isMobile])
+    const saved = localStorage.getItem('theme')
+    const initial = saved === 'dark' ? 'dark' : 'light'
+    setTheme(initial)
+    document.documentElement.setAttribute('data-theme', initial)
+  }, [])
 
-  const sections = [
-    { id: 'about', num: '01', label: 'About' },
-    { id: 'projects', num: '02', label: 'Projects' },
-    { id: 'honors', num: '03', label: 'Honors' },
-    { id: 'thesis', num: '04', label: 'Thesis' },
-    { id: 'strengths', num: '05', label: 'Strengths' },
-  ]
-
-  const renderSection = () => {
-    switch (active) {
-      case 'about': return <About />
-      case 'projects': return <Projects />
-      case 'honors': return <Honors />
-      case 'thesis': return <Thesis />
-      case 'strengths': return <Strengths />
-      default: return <About />
-    }
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    localStorage.setItem('theme', next)
   }
+
+  // Scroll progress
+  useEffect(() => {
+    const onScroll = () => {
+      const bar = document.querySelector('.scroll-progress')
+      if (bar) {
+        const h = document.documentElement.scrollHeight - window.innerHeight
+        const p = h > 0 ? window.scrollY / h : 0
+        bar.style.transform = `scaleX(${p})`
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Scroll reveal — IntersectionObserver
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    )
+
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
+      observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Cursor glow — desktop only
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 768px)').matches) return
+
+    let raf = null
+    const onMove = (e) => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        if (cursorRef.current) {
+          cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+        }
+        raf = null
+      })
+    }
+    window.addEventListener('mousemove', onMove)
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  // Back-to-top visibility
+  useEffect(() => {
+    const onScroll = () => {
+      const btn = document.querySelector('.back-to-top')
+      if (btn) {
+        if (window.scrollY > 400) btn.classList.add('is-visible')
+        else btn.classList.remove('is-visible')
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <div className="app">
-      {/* 桌面/移动 切换按钮 */}
-      <button
-        className="view-toggle"
-        onClick={() => setIsMobile(!isMobile)}
-        title={isMobile ? '切换到桌面版' : '切换到移动版'}
-        aria-label="Toggle mobile/desktop view"
-      >
-        <span className={`view-toggle-icon ${isMobile ? 'is-mobile' : 'is-desktop'}`}>
-          {isMobile ? (
-            /* 手机图标 */
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-          ) : (
-            /* 桌面图标 */
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          )}
-        </span>
-        <span className="view-toggle-text">{isMobile ? '移动版' : '桌面版'}</span>
-      </button>
+    <>
+      {/* Scroll progress bar */}
+      <div className="scroll-progress" />
 
-      <Hero />
-      
-      <nav className="top-nav">
-        <div className="nav-container">
-          {sections.map((s) => (
-            <button
-              key={s.id}
-              className={`nav-tab ${active === s.id ? 'is-active' : ''}`}
-              onClick={() => setActive(s.id)}
-            >
-              <span className="nav-tab-num">{s.num}</span>
-              <span className="nav-tab-label">{s.label}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+      {/* Ambient background blobs */}
+      <div className="ambient-bg">
+        <div className="ambient-blob ambient-blob-1" />
+        <div className="ambient-blob ambient-blob-2" />
+      </div>
 
-      <main className="main-content">
-        {renderSection()}
+      {/* Cursor glow */}
+      <div className="cursor-glow" ref={cursorRef} />
+
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Advantages />
+        <Contact />
       </main>
-
-      <Contact />
-    </div>
+    </>
   )
 }
-
-export default App

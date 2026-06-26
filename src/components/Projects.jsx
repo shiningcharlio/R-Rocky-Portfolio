@@ -1,138 +1,121 @@
-import './Projects.css'
+import { useState } from 'react'
 
-const Projects = () => {
-  const projects = [
+export default function Projects() {
+  const [filter, setFilter] = useState('全部')
+  const [modal, setModal] = useState(null)
+
+  const works = [
     {
-      title: '全国大学生机器人竞赛',
-      sub: 'National 3rd Prize',
-      desc: '负责运动控制与路径规划模块，使用 MATLAB/Simulink 搭建仿真模型并优化算法。基于 S7-1200 PLC 实现多轴协调控制与上下料功能，参与硬件电路设计、焊接调试与系统集成。',
-      tags: ['MATLAB', 'S7-1200 PLC', 'TIA Portal', 'Hardware'],
-      period: '2023.05 — 2023.11',
-      num: '01',
+      title: '旅游虚拟仿真大赛',
+      cat: '旅游规划',
+      year: '2025',
+      desc: '运用专业知识进行旅游场景的虚拟规划与设计，从资源评估到动线规划全程参与，荣获院级二等奖。',
+      tags: ['旅游规划', '仿真设计', '团队协作'],
+      img: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80',
     },
     {
-      title: '江苏省大学生机器人大赛',
-      sub: 'Provincial 3rd Prize',
-      desc: '核心控制组成员，使用 Keil + STM32 开发嵌入式运动控制系统。设计并实现双闭环直流调速系统及交流异步电机调速系统，显著提升系统稳定性和响应速度。',
-      tags: ['STM32', 'Keil', 'Embedded', 'Motor Control'],
-      period: '2024.03 — 2024.05',
-      num: '02',
+      title: '正大杯市场调研分析大赛',
+      cat: '调研分析',
+      year: '2024',
+      desc: '参加全国大学生市场调研分析大赛，完成问卷设计、数据采集、统计分析到报告撰写的全流程，获省级三等奖及校级多项荣誉。',
+      tags: ['市场调研', '数据分析', '报告撰写'],
+      img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80',
     },
     {
-      title: '输液监控预警守护者',
-      sub: 'National Innovation Project',
-      desc: '负责核心控制系统开发，综合运用 PLC、嵌入式、传感器融合技术，实现实时监控、异常预警与远程通知功能。项目顺利通过验收并结题。',
-      tags: ['PLC', 'Embedded', 'Sensors', 'IoT'],
-      period: '2023 — 2024',
-      num: '03',
+      title: '五柳书协社团运营',
+      cat: '社团管理',
+      year: '2023—25',
+      desc: '作为社长策划并组织多场书法比赛与作品展览，管理社团成员分工，拓展社团影响力，促进校园文化交流与书法艺术传播。',
+      tags: ['活动策划', '团队管理', '书法文化'],
+      img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1200&q=80',
     },
     {
-      title: '全国大学生市场调查与分析大赛',
-      sub: 'Provincial 3rd Prize',
-      desc: '负责数据分析模块，使用 Python 完成数据清洗、可视化与建模工作。通过数据驱动的方法为团队提供决策支持。',
-      tags: ['Python', 'Data Analysis', 'Visualization'],
-      period: '2023.11 — 2025.06',
-      num: '04',
-    },
-    {
-      title: '控制系统仿真系列实验',
-      sub: 'MATLAB / Simulink',
-      desc: '完整完成 5 次控制系统仿真实验：传递函数建模与根轨迹分析、二阶系统阻尼比时域响应、含延迟环节系统阶跃响应、状态空间建模与 PID 控制器设计。覆盖经典控制理论核心知识点，从时域分析到状态空间，从建模到控制器设计。',
-      tags: ['MATLAB', 'Simulink', 'PID', 'State Space', 'Root Locus', 'Bode'],
-      period: '2024 — 2025',
-      num: '05',
-    },
-    {
-      title: 'PMSM 直接转矩控制 MATLAB 仿真',
-      sub: 'Robot Innovation Project',
-      desc: '三相永磁同步电机传统 DTC 的 MATLAB/Simulink 仿真。搭建转速 PI 调节、磁链计算、双滞环控制、扇区判断 S 函数、开关表 S 函数等完整模型，完成零速启动与突加负载工况仿真，分析转矩脉动与磁链跟踪特性。',
-      tags: ['MATLAB', 'Simulink', 'PMSM', 'DTC', 'S-Function', 'Power Systems'],
-      period: '2025.10 — 2025.11',
-      num: '06',
-    },
-    {
-      title: '数字电子技术系列实验',
-      sub: 'Digital Electronics Lab',
-      desc: '完整完成 10 项数字电子技术实验：门电路、组合逻辑、译码器、数据选择器、触发器、计数器、移位寄存器、555 时基电路、数字秒表综合设计、数字频率计综合设计。涵盖 Multisim 仿真与实物搭建。',
-      tags: ['Multisim', 'Digital Logic', '555 Timer', 'Counter', 'FPGA'],
-      period: '2024.02 — 2024.06',
-      num: '07',
-    },
-    {
-      title: '电子工艺实习 — PCB 设计与仿真',
-      sub: 'Electronic Fabrication',
-      desc: '完成加法电路、运算放大电路、振荡电路的 Multisim 仿真与 PCB 设计。从原理图绘制到 PCB 布局布线，掌握电子工艺全流程。',
-      tags: ['Multisim', 'PCB Design', 'Op-Amp', 'Oscillator', 'Fabrication'],
-      period: '2024.02 — 2024.06',
-      num: '08',
-    },
-    {
-      title: '自动控制原理 — 系统建模与仿真实验',
-      sub: 'Automatic Control Theory',
-      desc: '完成汽车行驶控制系统 PID 建模仿真、系统稳定性分析、频域响应分析等实验。使用 MATLAB/Simulink 搭建闭环控制系统，分析比例、积分、微分参数对系统动态性能的影响，确定最佳控制参数。',
-      tags: ['MATLAB', 'Simulink', 'PID', 'Closed-Loop', 'Stability'],
-      period: '2024.09 — 2025.01',
-      num: '09',
-    },
-    {
-      title: '电力电子技术 — 变流电路实验',
-      sub: 'Power Electronics',
-      desc: '完成整流电路、斩波电路、逆变电路等电力电子变流实验。涵盖晶闸管相控整流、PWM 斩波调速、单相/三相逆变等核心内容，结合仿真与波形分析验证理论。',
-      tags: ['Power Electronics', 'Rectifier', 'Chopper', 'Inverter', 'PWM'],
-      period: '2024.09 — 2025.01',
-      num: '10',
-    },
-    {
-      title: '电气控制与 PLC — 编程与应用实验',
-      sub: 'PLC Programming Lab',
-      desc: '完成 S7-1200 PLC 编程实验，包括梯形图编程、定时器/计数器应用、电机正反转控制、多电机协调控制等。结合 TIA Portal 进行硬件组态与在线调试。',
-      tags: ['S7-1200', 'TIA Portal', 'Ladder Logic', 'Motor Control'],
-      period: '2024.09 — 2025.01',
-      num: '11',
-    },
-    {
-      title: '单片机原理及应用 — 嵌入式实验',
-      sub: 'MCU Lab',
-      desc: '基于 51 单片机完成 GPIO 控制、定时器中断、串口通信、ADC 采集、LCD 显示等实验。从汇编到 C 语言编程，掌握嵌入式系统开发全流程。',
-      tags: ['51 MCU', 'Keil', 'C Language', 'Interrupt', 'ADC', 'UART'],
-      period: '2024.02 — 2024.06',
-      num: '12',
+      title: '"水墨方山"书画创作',
+      cat: '创意作品',
+      year: '2024',
+      desc: '参与"水墨方山，诗画生活"主题书画创作，将旅游文化元素融入艺术表达，获二、三等奖多项。',
+      tags: ['书画创作', '文旅融合', '创意表达'],
+      img: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1200&q=80',
     },
   ]
 
+  const cats = ['全部', ...new Set(works.map((w) => w.cat))]
+  const filtered = filter === '全部' ? works : works.filter((w) => w.cat === filter)
+
   return (
     <section id="projects" className="projects">
-      <div className="container">
-        <h2 className="section-heading">
-          从竞赛到落地，<br />
-          完整的工程链路。
-        </h2>
+      <div className="wrap">
+        <div className="projects-head reveal">
+          <span className="eyebrow">精选项目</span>
+          <h2>代表作品</h2>
+        </div>
 
-        <div className="projects-list">
-          {projects.map((p) => (
-            <article key={p.num} className="project">
-              <div className="project-head">
-                <span className="project-num">{p.num}</span>
-                <span className="project-period">{p.period}</span>
+        {/* Filter */}
+        <div className="projects-filter reveal">
+          {cats.map((c) => (
+            <button
+              key={c}
+              className={`filter-btn ${filter === c ? 'is-active' : ''}`}
+              onClick={() => setFilter(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div className="works-grid reveal-stagger">
+          {filtered.map((w, i) => (
+            <article
+              className="work-card"
+              key={i}
+              onClick={() => setModal(w)}
+            >
+              <div className="work-image">
+                <img src={w.img} alt={w.title} loading="lazy" />
+                <span className="work-cat">{w.cat}</span>
+                <span className="work-year">{w.year}</span>
               </div>
-              <div className="project-body">
-                <div className="project-titles">
-                  <h3 className="project-title">{p.title}</h3>
-                  <span className="project-sub">{p.sub}</span>
-                </div>
-                <div className="project-detail">
-                  <p className="project-desc">{p.desc}</p>
-                  <div className="project-tags">
-                    {p.tags.map((t) => <span key={t} className="project-tag">{t}</span>)}
-                  </div>
+              <div className="work-info">
+                <h3>{w.title}</h3>
+                <p>{w.desc}</p>
+                <div className="work-tags">
+                  {w.tags.map((t, j) => (
+                    <span key={j}>{t}</span>
+                  ))}
                 </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      {/* Modal */}
+      {modal && (
+        <div className="work-modal" onClick={() => setModal(null)}>
+          <div className="work-modal-inner" onClick={(e) => e.stopPropagation()}>
+            <button className="work-modal-close" onClick={() => setModal(null)} aria-label="关闭">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <div className="work-modal-image">
+              <img src={modal.img} alt={modal.title} />
+            </div>
+            <div className="work-modal-content">
+              <span className="eyebrow">{modal.cat} · {modal.year}</span>
+              <h3>{modal.title}</h3>
+              <p>{modal.desc}</p>
+              <div className="work-tags">
+                {modal.tags.map((t, j) => (
+                  <span key={j}>{t}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
-
-export default Projects
